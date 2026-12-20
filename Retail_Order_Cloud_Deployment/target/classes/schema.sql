@@ -1,0 +1,10 @@
+CREATE TABLE IF NOT EXISTS orders (
+  id BIGINT PRIMARY KEY AUTO_INCREMENT,
+  customer_name VARCHAR(120) NOT NULL,
+  amount DECIMAL(12,2) NOT NULL,
+  status VARCHAR(30) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+INSERT INTO orders(customer_name, amount, status)
+SELECT 'Sample Customer', 1499.00, 'PLACED'
+WHERE NOT EXISTS (SELECT 1 FROM orders);
