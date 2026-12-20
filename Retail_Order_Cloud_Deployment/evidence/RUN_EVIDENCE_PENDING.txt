@@ -1,0 +1,18 @@
+RUN EVIDENCE – TO BE CAPTURED ON YOUR COMPUTER
+
+Important: Docker Engine/Desktop was not installed in the environment used to create this project. No successful container execution is claimed here.
+
+1. Open PowerShell in the extracted project folder.
+2. Run: docker compose up --build -d
+3. Run: docker compose ps
+4. Run: curl.exe http://localhost:8080/api/health
+5. Run: curl.exe http://localhost:8080/api/orders
+6. Take screenshots showing the running containers and the health response. Save them in this folder.
+
+Expected /api/health fields:
+- status: UP
+- database: connected
+- mysqlVersion: 8.4.x
+- orders: integer >= 1
+
+If the build fails, run: docker compose logs app
